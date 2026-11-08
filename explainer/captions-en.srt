@@ -1,0 +1,71 @@
+1
+00:00:00,450 --> 00:00:03,288
+You click download, and a file appears on your computer.
+
+2
+00:00:03,338 --> 00:00:05,093
+But how does it actually get there?
+
+3
+00:00:07,650 --> 00:00:08,816
+There are two sides.
+
+4
+00:00:08,866 --> 00:00:10,458
+The server holds the files.
+
+5
+00:00:10,508 --> 00:00:12,101
+Your FTP app is the client.
+
+6
+00:00:12,151 --> 00:00:14,533
+They talk, like two people on the phone.
+
+7
+00:00:15,380 --> 00:00:20,681
+First, the client calls on port 21, and logs in with a username and password.
+
+8
+00:00:20,731 --> 00:00:21,237
+Careful!
+
+9
+00:00:21,287 --> 00:00:24,503
+Plain FTP sends that password as readable text.
+
+10
+00:00:25,350 --> 00:00:27,061
+That line is just for talking.
+
+11
+00:00:27,111 --> 00:00:32,873
+For files, the client asks for a second line, and the server opens a data connection on a new port.
+
+12
+00:00:33,720 --> 00:00:36,053
+Now the client asks: what's in this folder?
+
+13
+00:00:36,103 --> 00:00:38,491
+The file list comes back over the data line.
+
+14
+00:00:40,620 --> 00:00:42,494
+The client asks for photo.jpg.
+
+15
+00:00:42,544 --> 00:00:50,959
+The server breaks the file into small pieces, and streams them down the data line, until all of it arrives and the photo is rebuilt.
+
+16
+00:00:51,810 --> 00:00:52,893
+Transfer complete!
+
+17
+00:00:52,943 --> 00:00:57,049
+The data line closes, and the file lands in your Downloads folder.
+
+18
+00:00:57,099 --> 00:00:59,504
+That's FTP: the File Transfer Protocol.
