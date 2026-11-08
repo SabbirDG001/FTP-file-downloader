@@ -148,7 +148,7 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
     <div class="hand" id="hLines" style="left:690px;top:1070px"><span style="color:var(--orange)">orange = talk</span><br>teal = files</div>
 
     <!-- messages on the control line -->
-    <div class="bub" id="bUser" style="left:44px;top:1170px"><b>↑</b> USER sabbir</div>
+    <div class="bub" id="bUser" style="left:44px;top:1170px"><b>↑</b> USER admin</div>
     <div class="bub" id="bPass" style="left:44px;top:1060px"><b>↑</b> PASS ••••••</div>
     <div class="bub srv" id="b230" style="left:44px;top:950px"><b>↓</b> 230 Logged in</div>
     <div class="bub" id="bPasv" style="left:44px;top:1170px"><b>↑</b> PASV</div>
@@ -213,7 +213,7 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
   <div class="vig"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="soundtrack.m4a" preload="auto"></audio>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
@@ -237,6 +237,10 @@ $$('.line').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===
   else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
 
 const tl=gsap.timeline({paused:true});const rig=$('#world');
+/* scenes re-timed to the voice-over: the build is written in OLD scene times, T() maps them to NEW */
+const OLD=[0,8,16,26,34.5,42,53,60],NEW=[0,7.3,15.03,25,33.37,40.27,51.46,60];
+function T(t){if(typeof t!=='number')return t;for(let i=0;i<OLD.length-1;i++)if(t<=OLD[i+1])return NEW[i]+(t-OLD[i])*(NEW[i+1]-NEW[i])/(OLD[i+1]-OLD[i]);return NEW[NEW.length-1]+(t-OLD[OLD.length-1]);}
+['to','from','fromTo','set'].forEach(m=>{const f=tl[m].bind(tl);tl[m]=(...a)=>{const i=a.length-1;if(a.length>=3&&typeof a[i]==='number')a[i]=T(a[i]);return f(...a);};});
 const words=el=>$$('.w',el);
 const say=(sel,at,{dur=.55,st=.09,mode='up'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
   if(mode==='scale')tl.fromTo(ws,{opacity:0,scale:.7,rotate:-3},{opacity:1,scale:1,rotate:0,duration:dur,ease:'back.out(1.6)',stagger:st,immediateRender:false},at);
@@ -275,7 +279,7 @@ const C={x:540,y:960,z:1};
 function applyCam(){rig.style.transform=`translate(${540-C.x*C.z}px,${960-C.y*C.z}px) scale(${C.z})`;}
 const look=(at,x,y,z,dur=1.6,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease,onUpdate:applyCam},at);
 const home=(at,dur=1.2)=>look(at,540,960,1,dur,'power2.inOut');
-const breath=(a,b,z=1.03)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
+const breath=(a,b,z=1.03)=>tl.to(C,{z,duration:Math.max(.1,T(b)-T(a)-.02),ease:'sine.inOut',onUpdate:applyCam},a);
 
 /* ---------- background motion: drifting stains + live grain (pure functions of time) ---------- */
 tl.fromTo('#stain',{x:-60,y:40},{x:80,y:-90,duration:DUR,ease:'none'},0);
